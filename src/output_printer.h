@@ -1,0 +1,1 @@
+// Çıktı modülünün arayüzü.

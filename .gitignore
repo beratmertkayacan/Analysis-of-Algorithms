@@ -1,0 +1,13 @@
+build/
+*.o
+*.out
+*.exe
+plagiarism_detector
+*.dSYM/
+
+.DS_Store
+.vscode/
+.idea/
+
+benchmark/inputs/*
+!benchmark/inputs/.gitkeep
