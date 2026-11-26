@@ -37,7 +37,6 @@ std::vector<DetectionResult> detectEfficient(const std::vector<Sentence>& mainSe
 
     // 1) Ters indeksi kur: her kelime için geçtiği cümlelerin listesi
     // Tablo boyu m: toplam kelime sayısının 1/10'undan büyük ilk asal sayı.
-    // Örnek sette 75.868 kelime var ama sadece 6.788'i farklı; m = 7.591 olur ve alfa = n/m yaklaşık 0.9.
     // Slayttaki gibi alfa 1'e yakın: listeler kısa kalır, tablo da gereksiz büyük olmaz.
     int totalWords = 0;
     for (const Document& document : documents) {
