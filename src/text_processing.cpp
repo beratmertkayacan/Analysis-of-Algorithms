@@ -32,6 +32,13 @@ static bool isAbbreviation(const std::string& current) {
     return word == "mr" || word == "mrs" || word == "dr" || word == "st";
 }
 
+// "pos" konumundan itibaren satırın geri kalanı boş mu (sadece boşluk ya da \r var, sonra yeni satır)?
+// Bir satır sonundan hemen sonra çağrılır; true dönerse metinde boş bir satır, yani paragraf sonu vardır.
+static bool isBlankLineAfter(const std::string& text, size_t pos) {
+    while (pos < text.size() && (text[pos] == ' ' || text[pos] == '\t' || text[pos] == '\r')) pos++;
+    return pos < text.size() && text[pos] == '\n';
+}
+
 std::vector<std::string> splitSentences(const std::string& text) {
     std::vector<std::string> sentences;
     std::string current;
@@ -43,6 +50,14 @@ std::vector<std::string> splitSentences(const std::string& text) {
         // Art arda gelen boşluk ve satır sonlarını tek boşluğa indir
         if (isSpace(c)) {
             if (!current.empty() && current.back() != ' ') current += ' ';
+
+            // Boş satır paragrafın bittiğini gösterir. Cümle bir paragraftan diğerine devam etmez,
+            // bu yüzden "aşağıdaki gibidir:" ile biten bir paragraftan sonra yeni cümle başlar.
+            if (c == '\n' && isBlankLineAfter(text, i + 1)) {
+                while (!current.empty() && current.back() == ' ') current.pop_back();
+                if (!current.empty()) sentences.push_back(current);
+                current.clear();
+            }
             continue;
         }
 
