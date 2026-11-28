@@ -7,21 +7,23 @@
 #include <iostream>
 #include <sstream>
 
-namespace fs = std::filesystem;
+using namespace std;
 
-bool readWholeFile(const std::string& path, std::string& out) {
-    std::ifstream file(path);
+namespace fs = filesystem;
+
+bool readWholeFile(const string& path, string& out) {
+    ifstream file(path);
     if (!file) {
         return false;   // dosya yok ya da açılamadı
     }
-    std::ostringstream buffer;
+    ostringstream buffer;
     buffer << file.rdbuf();   // dosyanın tamamını bir seferde buffer'a aktar
     out = buffer.str();
     return true;
 }
 
 // "document12.txt" gibi bir addan 12 sayısını çıkarır. Adda rakam yoksa -1 döner.
-static int extractNumber(const std::string& name) {
+static int extractNumber(const string& name) {
     int value = 0;
     bool found = false;
     for (char c : name) {
@@ -35,29 +37,30 @@ static int extractNumber(const std::string& name) {
     return found ? value : -1;
 }
 
-std::vector<RawDocument> loadDocuments(const std::string& folderPath) {
-    std::vector<RawDocument> docs;
+vector<RawDocument> loadDocuments(const string& folderPath) {
+    vector<RawDocument> docs;
 
     if (!fs::exists(folderPath) || !fs::is_directory(folderPath)) {
-        std::cerr << "Hata: '" << folderPath << "' klasörü bulunamadı.\n";
+        cerr << "Hata: '" << folderPath << "' klasörü bulunamadı.\n";
         return docs;
     }
 
     for (const auto& entry : fs::directory_iterator(folderPath)) {
         if (!entry.is_regular_file()) continue;              // alt klasörleri atla
         if (entry.path().extension() != ".txt") continue;    // .txt olmayanları atla (.DS_Store gibi)
+        if (entry.path().filename() == "main_doc.txt") continue; // ana metni kaynaklarla karşılaştırma
 
         RawDocument doc;
         doc.name = entry.path().filename().string();
         if (!readWholeFile(entry.path().string(), doc.text)) {
-            std::cerr << "Uyarı: " << doc.name << " okunamadı, atlandı.\n";
+            cerr << "Uyarı: " << doc.name << " okunamadı, atlandı.\n";
             continue;
         }
         docs.push_back(doc);
     }
 
     // directory_iterator dosyaları rastgele sırada verir, sayıya göre sırala
-    std::sort(docs.begin(), docs.end(),
+    sort(docs.begin(), docs.end(),
               [](const RawDocument& a, const RawDocument& b) {
                   int na = extractNumber(a.name);
                   int nb = extractNumber(b.name);
