@@ -6,25 +6,27 @@
 #include <string>
 #include <vector>
 
+using namespace std;
+
 // Tek bir cümle: hem orijinal hali hem karşılaştırma için hazırlanmış kelimeleri
 struct Sentence {
-    std::string original; // çıktıda yazdırılacak hali
-    std::vector<std::string> words; // küçük harf, noktalamasız kelimeler
+    string original; // çıktıda yazdırılacak hali
+    vector<string> words; // küçük harf, noktalamasız kelimeler
 };
 
 // İşlenmiş bir doküman: adı ve cümleleri
 struct Document {
-    std::string name;
-    std::vector<Sentence> sentences;
+    string name;
+    vector<Sentence> sentences;
 };
 
 // Metni cümlelere böler. Her cümle orijinal haliyle döner (boşluklar tek boşluğa indirilmiş).
-std::vector<std::string> splitSentences(const std::string& text);
+vector<string> splitSentences(const string& text);
 
 // Bir cümleyi küçük harfli, noktalamasız kelimelere ayırır.
-std::vector<std::string> normalizeWords(const std::string& sentence);
+vector<string> normalizeWords(const string& sentence);
 
 // İkisini birleştirir: metni cümlelere böler ve her cümlenin kelimelerini hazırlar.
-std::vector<Sentence> processText(const std::string& text);
+vector<Sentence> processText(const string& text);
 
 #endif
